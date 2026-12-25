@@ -1,0 +1,72 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:core="clr-namespace:PilotNotes.Core;assembly=PilotNotes.Core"
+        x:Class="NotesAvalonia.MainWindow"
+        x:DataType="core:NotesViewModel"
+        Title="Заметки пилота — Avalonia"
+        Width="800" Height="640"
+        WindowStartupLocation="CenterScreen">
+
+    <!-- Строки: ввод, поиск, список, команды, пояснения. -->
+    <Grid RowDefinitions="Auto,Auto,*,Auto,Auto,Auto" Margin="16"
+          RowSpacing="8" ColumnSpacing="8">
+
+        <!-- Ввод новой заметки -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+            <TextBox Grid.Column="0"
+                     Text="{Binding Draft, Mode=TwoWay}"
+                     PlaceholderText="Новая заметка" />
+            <Button Grid.Column="1"
+                    Content="Добавить"
+                    Command="{Binding AddCommand}" />
+        </Grid>
+
+        <!-- Поиск -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto,Auto">
+            <TextBox Grid.Column="0"
+                     Text="{Binding Query, Mode=TwoWay}"
+                     PlaceholderText="Поиск по тексту" />
+            <Button Grid.Column="1"
+                    Content="Найти"
+                    Command="{Binding SearchCommand}" />
+            <Button Grid.Column="2"
+                    Content="Сброс"
+                    Command="{Binding ResetSearchCommand}" />
+        </Grid>
+
+        <!-- Список видимых заметок -->
+        <ListBox Grid.Row="2"
+                 ItemsSource="{Binding VisibleNotes}"
+                 SelectedItem="{Binding SelectedNote, Mode=TwoWay}">
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="core:Note">
+                    <TextBlock Text="{Binding Text}"
+                               TextWrapping="Wrap"
+                               Margin="4" />
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <!-- Команды -->
+        <Grid Grid.Row="3" ColumnDefinitions="*,*,*">
+            <Button Grid.Column="0"
+                    Content="Удалить"
+                    Command="{Binding DeleteCommand}" />
+            <Button Grid.Column="1"
+                    Content="Сохранить"
+                    Command="{Binding SaveCommand}" />
+            <Button Grid.Column="2"
+                    Content="Загрузить"
+                    Command="{Binding LoadCommand}" />
+        </Grid>
+
+        <!-- Пояснения -->
+        <TextBlock Grid.Row="4" Text="{Binding CountText}" />
+        <Grid Grid.Row="5" ColumnDefinitions="Auto,*,Auto">
+            <TextBlock Grid.Column="0" Text="{Binding SaveState}" />
+            <TextBlock Grid.Column="2" Text="{Binding Status}" />
+        </Grid>
+
+    </Grid>
+
+</Window>

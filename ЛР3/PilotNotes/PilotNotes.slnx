@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="NotesAvalonia/NotesAvalonia.csproj" />
+  <Project Path="NotesMaui/NotesMaui.csproj" />
+  <Project Path="NotesWinForms/NotesWinForms.csproj" />
+  <Project Path="PilotNotes.Core/PilotNotes.Core.csproj" />
+  <Project Path="Проверки/Проверки.csproj" />
+</Solution>
